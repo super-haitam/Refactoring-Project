@@ -38,7 +38,6 @@ src/main/java/coffeeshop/
 │                       Product/Employee/Account/SaleRepository
 ├── service/            Facades the controller talks to:
 │                       AuthService, ProductService, EmployeeService, OrderService, SalesService
-├── validation/         Chain of Responsibility: Validator, FormData
 ├── image/              Adapter: ProductImage, StoredImageAdapter, FileImageAdapter
 ├── controller/         AppController (the single controller) and Screen (every screen + its FXML)
 └── view/               One thin view class per FXML: @FXML fields, forwards events to AppController
@@ -58,13 +57,13 @@ src/test/java/coffeeshop/   Unit tests, mirroring the main packages
 ```
 FXML  ->  view (thin)  ->  AppController  ->  service (Facade)  ->  repository  ->  MySQL
                                 |                   |
-                         Screen navigation     validation chain, order state, image adapters
+                         Screen navigation     order state, image adapters
 ```
 
 - **Views** never run SQL or switch screens. They only read inputs and call `AppController`.
 - **AppController** owns the `UserSession`, moves between `Screen`s and blocks admin-only screens
   (dashboard, employees, sales) for employees.
-- **Services** hide the repositories, validation and order logic behind a few simple methods.
+- **Services** hide the repositories, validation and order logic behind a few simple methods. They also check their inputs with plain `validate(...)` methods.
 - **Repositories** extend `JdbcRepository`, which handles connections, statements and closing,
   so each repository only binds parameters and maps rows.
 
@@ -76,11 +75,10 @@ FXML  ->  view (thin)  ->  AppController  ->  service (Facade)  ->  repository  
 | Template Method | `data.JdbcRepository` | Same open/prepare/execute/close code repeated in every controller |
 | Facade | `service.*` | Controllers talking to the database directly |
 | State | `order.*` | Order flow tracked with flags and a database table as the cart |
-| Chain of Responsibility | `validation.*` | Long `if/else` validation blocks copied between forms |
 | Adapter | `image.*` | Blob/file/Image conversion code duplicated across screens |
 
 ## Refactoring plan
 
 1. **MVC base layer:** domain classes, repositories, services, `AppController` + `Screen`, thin views.
 2. **Must-have patterns:** Singleton, Template Method, Facade.
-3. **Second layer:** State, Builder (`Employee.Builder`), Chain of Responsibility, Adapter.
+3. **Second layer:** State, Builder (`Employee.Builder`), Adapter.
