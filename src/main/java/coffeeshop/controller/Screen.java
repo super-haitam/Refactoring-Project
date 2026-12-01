@@ -10,14 +10,12 @@ public enum Screen {
     LOGIN("login"),
     FORGET_PASSWORD("forget-password"),
     MAIN_SHELL("main-shell"),
-    CUSTOMER_DASHBOARD("customer-dashboard"),
     DASHBOARD("dashboard"),
     EMPLOYEES("employees"),
     FOOD_MENU("food-menu"),
     ORDER("order"),
     SALES("sales"),
     SETTINGS("settings"),
-    MESSAGE("message"),
     ACCESS_DENIED("access-denied");
 
     private final String fxmlName;
