@@ -1,8 +1,23 @@
 package coffeeshop.domain;
 
-/**
- * Category of an {@link Employee}. Values are filled in when the employee screen is refactored.
- */
+
 public enum EmployeeCategory {
-    // TODO: values from the employee form combo box.
+    ATTENDANT("Attendant"),
+    SERVER("Server"),
+    WORKER("Worker"),
+    COOK("Cook");
+    private final String label;
+    EmployeeCategory(String label) {
+        this.label = label;
+    }
+    public String label() {
+        return label;
+    }
+    public static EmployeeCategory fromLabel(String label) {
+        return Labels.find(values(), EmployeeCategory::label, label, "employee category");
+    }
+    @Override
+    public String toString() {
+        return label;
+    }
 }
