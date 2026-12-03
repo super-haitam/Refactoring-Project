@@ -34,7 +34,8 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
-
+import java.util.ArrayList;
+import coffeeshop.view.FoodMenuView;
 /**
  * The single controller of the MVC design.
  *
@@ -315,6 +316,56 @@ public class AppController {
             view.showError(DATABASE_DOWN);
         }
         view.showOrderNo(orders.currentOrder().getOrderNo());
+    }
+    // ------------------------------------------------------------------ food menu screen
+
+    public void loadFoodMenu(FoodMenuView view) {
+        try {
+            view.showProducts(products.listProducts());
+        } catch (DataAccessException e) {
+            view.showMessage(DATABASE_DOWN);
+        }
+    }
+
+    public void addProduct(FoodMenuView view) {
+        try {
+            Product product = products.addProduct(view.getProductId(), view.getProductName(),
+                    view.getPriceText(), view.getProductType(), view.getImageBytes());
+            view.addToTable(product);
+            view.clearForm();
+            view.showMessage("Added successfully");
+        } catch (ValidationException e) {
+            view.showMessage(e.getMessage());
+        } catch (UncheckedIOException e) {
+            view.showMessage("Cannot read the chosen image");
+        } catch (DataAccessException e) {
+            view.showMessage(DATABASE_DOWN);
+        }
+    }
+
+    /** Delete button: the typed ID if there is one, else the selected rows. */
+    public void deleteProducts(FoodMenuView view) {
+        List<String> ids = new ArrayList<>();
+        String typed = view.getIdToDelete();
+        if (typed != null && !typed.isBlank()) {
+            ids.add(typed.trim());
+        } else {
+            view.getSelectedProducts().forEach(p -> ids.add(p.getId()));
+        }
+        try {
+            if (ids.isEmpty()) {
+                throw new ValidationException("Select a product to delete");
+            }
+            for (String id : ids) {
+                products.deleteProduct(id);
+            }
+            view.removeFromTable(ids);
+            view.showMessage("Deleted successfully");
+        } catch (ValidationException e) {
+            view.showMessage(e.getMessage());
+        } catch (DataAccessException e) {
+            view.showMessage(DATABASE_DOWN);
+        }
     }
 
 
