@@ -2,6 +2,10 @@ package coffeeshop.domain;
 
 import java.util.function.Function;
 
+/**
+ * Lookup shared by the enums that are stored in the database as display text
+ * ({@link ProductType}, {@link EmployeeCategory}, {@link BloodGroup}, {@link Role}).
+ */
 // Facilitate extracting enum values from db texts
 final class Labels {
     private Labels() {}

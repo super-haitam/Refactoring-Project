@@ -1,23 +1,26 @@
+# .github/workflows/ci.yml
 name: CI
 
 on:
   push:
     branches: [main]
+    tags: ['v*']                # pushing a tag like v1.0.0 also publishes a release
   pull_request:
+    branches: [main]
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     services:
-      mysql:                      # a throwaway MySQL for integration tests
+      mysql:                    # a throwaway MySQL for integration tests
         image: mysql:8.0
         env:
           MYSQL_ROOT_PASSWORD: root
           MYSQL_DATABASE: coffeeshop
         ports: ["3306:3306"]
         options: >-
-          --health-cmd="mysqladmin ping -proot"
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -proot"
           --health-interval=5s --health-timeout=5s --health-retries=10
 
     steps:
@@ -32,19 +35,50 @@ jobs:
       - name: Create the schema
         run: mysql -h 127.0.0.1 -uroot -proot coffeeshop < src/main/resources/db/schema.sql
 
+      # Test resources only: the file is on the test classpath but never
+      # packaged into the JAR that is uploaded below.
       - name: Write db.properties for the tests
         run: |
-          cat > src/main/resources/db.properties <<EOF
+          mkdir -p src/test/resources
+          cat > src/test/resources/db.properties <<EOF
           db.url=jdbc:mysql://127.0.0.1:3306/coffeeshop
           db.user=root
           db.password=root
           EOF
 
       - name: Build and test
-        run: xvfb-run mvn -B verify      # xvfb gives JavaFX a virtual screen
+        run: xvfb-run -a mvn -B -ntp verify     # xvfb gives JavaFX a virtual screen
+
+      - name: Upload test reports
+        if: always()                            # also when a test fails
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: target/surefire-reports/
+          if-no-files-found: ignore
 
       - name: Upload the app
         uses: actions/upload-artifact@v4
         with:
           name: coffeeshop-jar
           path: target/*.jar
+
+  release:                      # CD: only for v* tags, only if build passed
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: coffeeshop-jar
+
+      - name: Publish a GitHub release with the JAR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create "$GITHUB_REF_NAME" *.jar
+          --repo "$GITHUB_REPOSITORY"
+          --title "$GITHUB_REF_NAME"
+          --generate-notes
