@@ -1,5 +1,6 @@
 package coffeeshop.service;
 
+<<<<<<< Updated upstream
 //Validate input throws ValidationException
 final class InputChecks {
     private InputChecks() {}
@@ -23,4 +24,7 @@ final class InputChecks {
             }
         }
     }
+=======
+public class InputChecks {
+>>>>>>> Stashed changes
 }
