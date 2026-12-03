@@ -1,14 +1,19 @@
 package coffeeshop.service;
 
-<<<<<<< Updated upstream
-//Validate input throws ValidationException
+/**
+ * Small input checks shared by the services' validate methods.
+ */
 final class InputChecks {
-    private InputChecks() {}
-    //checks also whether it is null
+
+    private InputChecks() {
+    }
+
+    /** True if the text is null or only spaces. */
     static boolean isBlank(String value) {
         return value == null || value.isBlank();
     }
-    //checks required input fields
+
+    /** Throws a ValidationException with {@code message} if any value is null or blank. */
     static void requireFilled(String message, String... values) {
         for (String value : values) {
             if (isBlank(value)) {
@@ -16,7 +21,8 @@ final class InputChecks {
             }
         }
     }
-    //checks required boxes
+
+    /** Throws a ValidationException with {@code message} if any value is null. */
     static void requireChosen(String message, Object... values) {
         for (Object value : values) {
             if (value == null) {
@@ -24,7 +30,4 @@ final class InputChecks {
             }
         }
     }
-=======
-public class InputChecks {
->>>>>>> Stashed changes
 }
