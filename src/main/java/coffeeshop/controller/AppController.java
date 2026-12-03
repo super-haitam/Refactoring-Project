@@ -4,7 +4,10 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.net.URL;
 import java.util.Optional;
-
+import java.util.List;
+import coffeeshop.domain.Product;
+import coffeeshop.domain.Sale;
+import coffeeshop.view.OrderView;
 import coffeeshop.data.AccountRepository;
 import coffeeshop.data.ConnectionProvider;
 import coffeeshop.data.DataAccessException;
@@ -232,4 +235,89 @@ public class AppController {
     private String stylesheet(String name) {
         return getClass().getResource("/coffeeshop/css/" + name).toExternalForm();
     }
+    // ------------------------------------------------------------------ order screen
+
+    public void loadOrderScreen(OrderView view) {
+        view.showCart(orders.currentOrder().getCart());
+        view.showOrderNo(orders.currentOrder().getOrderNo());
+        try {
+            view.showMenu(orders.listProducts());
+        } catch (DataAccessException e) {
+            view.showError(DATABASE_DOWN);
+        }
+    }
+
+    /** Add button: the typed ID if there is one, else the rows selected in the menu. */
+    public void addToOrder(OrderView view) {
+        orderAction(view, () -> {
+            String id = view.getTypedProductId();
+            if (id != null && !id.isBlank()) {
+                orders.addProductById(id);
+                view.clearTypedProductId();
+                return;
+            }
+            List<Product> selected = view.getSelectedMenuProducts();
+            if (selected.isEmpty()) {
+                throw new ValidationException("Select a product first");
+            }
+            selected.forEach(orders::addProduct);
+        });
+    }
+
+    /** The + and - buttons. */
+    public void changeQuantity(OrderView view, int delta) {
+        Product product = view.getSelectedCartProduct();
+        orderAction(view, () -> orders.changeQuantity(product, delta));
+        view.selectCartProduct(product);
+    }
+
+    /** Remove button: removes the selected cart line. */
+    public void removeFromOrder(OrderView view) {
+        orderAction(view, () -> orders.removeLine(view.getSelectedCartProduct()));
+    }
+
+    /**
+     * Clear buttons: empties the cart. After Proceed the cart is locked, so Clear cancels
+     * the order number instead and the cart can be changed again.
+     */
+    public void clearOrder(OrderView view) {
+        orderAction(view, () -> {
+            view.clearTypedProductId();
+            if (orders.currentOrder().canEdit()) {
+                orders.clear();
+            } else {
+                orders.cancel();
+            }
+        });
+    }
+
+    public void proceed(OrderView view) {
+        orderAction(view, orders::proceed);
+    }
+
+    public void pay(OrderView view) {
+        orderAction(view, () -> {
+            Sale sale = orders.pay();
+            view.showInfo("Order " + sale.getOrderNo() + " paid: BDT " + sale.getAmount());
+        });
+    }
+
+    /**
+     * Runs one order action. A refused action (wrong state or bad input) or a database
+     * problem is shown as a message; the order number label is refreshed in every case.
+     */
+    private void orderAction(OrderView view, Runnable action) {
+        try {
+            action.run();
+        } catch (IllegalStateException | ValidationException e) {
+            view.showError(e.getMessage());
+        } catch (DataAccessException e) {
+            view.showError(DATABASE_DOWN);
+        }
+        view.showOrderNo(orders.currentOrder().getOrderNo());
+    }
+
+
+
 }
+
