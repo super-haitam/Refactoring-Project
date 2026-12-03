@@ -35,7 +35,8 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
 import java.util.ArrayList;
-import coffeeshop.view.FoodMenuView;
+import coffeeshop.domain.Employee;
+import coffeeshop.view.EmployeesView;import coffeeshop.view.FoodMenuView;
 /**
  * The single controller of the MVC design.
  *
@@ -360,6 +361,47 @@ public class AppController {
                 products.deleteProduct(id);
             }
             view.removeFromTable(ids);
+            view.showMessage("Deleted successfully");
+        } catch (ValidationException e) {
+            view.showMessage(e.getMessage());
+        } catch (DataAccessException e) {
+            view.showMessage(DATABASE_DOWN);
+        }
+    }
+    // ------------------------------------------------------------------ employees screen
+
+    public void loadEmployees(EmployeesView view) {
+        try {
+            view.showEmployees(employees.listEmployees());
+        } catch (DataAccessException e) {
+            view.showMessage(DATABASE_DOWN);
+        }
+    }
+
+    public void addEmployee(EmployeesView view) {
+        try {
+            Employee employee = employees.addEmployee(view.getName(), view.getEmail(), view.getPhone(),
+                    view.getAddress(), view.getCategory(), view.getBloodGroup(), view.getJoiningDate());
+            view.addToTable(employee);
+            view.clearForm();
+            view.showMessage("Added successfully");
+        } catch (ValidationException e) {
+            view.showMessage(e.getMessage());
+        } catch (DataAccessException e) {
+            view.showMessage(DATABASE_DOWN);
+        }
+    }
+
+    public void deleteEmployees(EmployeesView view) {
+        List<Employee> selected = view.getSelectedEmployees();
+        try {
+            if (selected.isEmpty()) {
+                throw new ValidationException("Select an employee to delete");
+            }
+            for (Employee employee : selected) {
+                employees.deleteEmployee(employee.getId());
+            }
+            view.removeFromTable(selected);
             view.showMessage("Deleted successfully");
         } catch (ValidationException e) {
             view.showMessage(e.getMessage());
