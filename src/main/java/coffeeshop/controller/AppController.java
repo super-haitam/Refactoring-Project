@@ -18,14 +18,18 @@ import coffeeshop.service.OrderService;
 import coffeeshop.service.ProductService;
 import coffeeshop.service.SalesService;
 import coffeeshop.service.ValidationException;
+import coffeeshop.view.DashboardView;
 import coffeeshop.view.ForgetPasswordView;
 import coffeeshop.view.LoginView;
+import coffeeshop.view.MainShellView;
 import coffeeshop.view.SignInView;
 import coffeeshop.view.SignUpView;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.Label;
 import javafx.stage.Stage;
 
 /**
@@ -49,6 +53,8 @@ public class AppController {
 
     private UserSession session;
     private LoginView loginView;
+    private Stage shellStage;
+    private MainShellView shellView;
 
     public AppController(Stage stage) {
         this.loginStage = stage;
@@ -93,11 +99,48 @@ public class AppController {
         stage.show();
     }
 
-    /** After a successful sign in. */
+    /** After a successful sign in: opens the main window and hides the login window. */
     private void openMainShell() {
-        // TODO (next step): load Screen.MAIN_SHELL in a new stage and close the login stage.
-        new Alert(Alert.AlertType.INFORMATION,
-                "Signed in as " + session.getUsername() + " (" + session.getRole() + ")").showAndWait();
+        shellStage = new Stage();
+        shellStage.setTitle("Dashboard");
+        shellStage.setScene(new Scene(load(Screen.MAIN_SHELL)));
+        shellView.showUser(session.getUsername(), session.getRole().label());
+        // first pane, as in the original: dashboard for an admin, order screen for an employee
+        showPane(session.isAdmin() ? Screen.DASHBOARD : Screen.ORDER);
+        loginStage.hide();
+        shellStage.show();
+    }
+
+    /** Called by MainShellView when it is created, so panes can be put into it. */
+    public void setShellView(MainShellView view) {
+        this.shellView = view;
+    }
+
+    /**
+     * Side menu buttons. The admin check is done here, once, instead of in every button handler:
+     * an employee who opens an admin-only pane gets the access-denied pane.
+     */
+    public void showPane(Screen pane) {
+        Screen allowed = pane.isAdminOnly() && !session.isAdmin() ? Screen.ACCESS_DENIED : pane;
+        if (getClass().getResource(allowed.fxmlPath()) == null) {
+            // TODO: remove once every pane is moved over
+            shellView.setContent(new Label("This screen is moved over in the next step"));
+            return;
+        }
+        shellView.setContent(load(allowed));
+    }
+
+    /** Sign out button: asks first, then closes the main window and shows the login window again. */
+    public void signOut() {
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle("Sign Out");
+        alert.setHeaderText("You are about to sign out");
+        if (alert.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {
+            session = null;
+            shellView = null;
+            shellStage.close();
+            start();
+        }
     }
 
     // ------------------------------------------------------------------ login window actions
@@ -145,6 +188,16 @@ public class AppController {
             view.showStatus(e.getMessage());
         } catch (DataAccessException e) {
             view.showStatus(DATABASE_DOWN);
+        }
+    }
+
+    // ------------------------------------------------------------------ panes
+
+    public void loadDashboard(DashboardView view) {
+        try {
+            view.showStatistics(sales.orderCount(), sales.totalRevenue(), sales.employeeCount());
+        } catch (DataAccessException e) {
+            view.showError(DATABASE_DOWN);
         }
     }
 
