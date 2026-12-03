@@ -9,6 +9,7 @@ import coffeeshop.domain.Product;
 import coffeeshop.domain.Sale;
 import coffeeshop.view.SalesView;
 import coffeeshop.view.OrderView;
+import coffeeshop.view.SettingsView;
 import coffeeshop.data.AccountRepository;
 import coffeeshop.data.ConnectionProvider;
 import coffeeshop.data.DataAccessException;
@@ -417,6 +418,40 @@ public class AppController {
             view.showSales(sales.listSales());
         } catch (DataAccessException e) {
             view.showError(DATABASE_DOWN);
+        }
+    }
+    // ------------------------------------------------------------------ settings screen
+
+    public void loadSettings(SettingsView view) {
+        try {
+            view.showProfile(auth.loadProfile(session));
+        } catch (ValidationException e) {
+            view.showMessage(e.getMessage());
+        } catch (DataAccessException e) {
+            view.showMessage(DATABASE_DOWN);
+        }
+    }
+
+    public void updateProfile(SettingsView view) {
+        try {
+            auth.updateProfile(session, view.getName(), view.getEmail(), view.getPhone());
+            view.showMessage("Updated Successfully");
+        } catch (ValidationException e) {
+            view.showMessage(e.getMessage());
+        } catch (DataAccessException e) {
+            view.showMessage(DATABASE_DOWN);
+        }
+    }
+
+    public void changePassword(SettingsView view) {
+        try {
+            auth.changePassword(session, view.getOldPassword(), view.getNewPassword(), view.getConfirmPassword());
+            view.clearPasswords();
+            view.showMessage("Password Changed Successfully");
+        } catch (ValidationException e) {
+            view.showMessage(e.getMessage());
+        } catch (DataAccessException e) {
+            view.showMessage(DATABASE_DOWN);
         }
     }
 
