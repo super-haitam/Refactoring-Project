@@ -9,6 +9,8 @@ final class Checks {
         }
         return value.trim();
     }
+
+    /** Returns {@code value} trimmed, or {@code ""} when it is null. For optional text fields. */
     static String optionalText(String value) {
         return value == null ? "" : value.trim();
     }
