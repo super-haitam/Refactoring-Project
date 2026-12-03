@@ -7,6 +7,7 @@ import java.util.Optional;
 import java.util.List;
 import coffeeshop.domain.Product;
 import coffeeshop.domain.Sale;
+import coffeeshop.view.SalesView;
 import coffeeshop.view.OrderView;
 import coffeeshop.data.AccountRepository;
 import coffeeshop.data.ConnectionProvider;
@@ -35,7 +36,8 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
 import java.util.ArrayList;
-import coffeeshop.view.FoodMenuView;
+import coffeeshop.domain.Employee;
+import coffeeshop.view.EmployeesView;import coffeeshop.view.FoodMenuView;
 /**
  * The single controller of the MVC design.
  *
@@ -367,7 +369,56 @@ public class AppController {
             view.showMessage(DATABASE_DOWN);
         }
     }
+    // ------------------------------------------------------------------ employees screen
 
+    public void loadEmployees(EmployeesView view) {
+        try {
+            view.showEmployees(employees.listEmployees());
+        } catch (DataAccessException e) {
+            view.showMessage(DATABASE_DOWN);
+        }
+    }
+
+    public void addEmployee(EmployeesView view) {
+        try {
+            Employee employee = employees.addEmployee(view.getName(), view.getEmail(), view.getPhone(),
+                    view.getAddress(), view.getCategory(), view.getBloodGroup(), view.getJoiningDate());
+            view.addToTable(employee);
+            view.clearForm();
+            view.showMessage("Added successfully");
+        } catch (ValidationException e) {
+            view.showMessage(e.getMessage());
+        } catch (DataAccessException e) {
+            view.showMessage(DATABASE_DOWN);
+        }
+    }
+
+    public void deleteEmployees(EmployeesView view) {
+        List<Employee> selected = view.getSelectedEmployees();
+        try {
+            if (selected.isEmpty()) {
+                throw new ValidationException("Select an employee to delete");
+            }
+            for (Employee employee : selected) {
+                employees.deleteEmployee(employee.getId());
+            }
+            view.removeFromTable(selected);
+            view.showMessage("Deleted successfully");
+        } catch (ValidationException e) {
+            view.showMessage(e.getMessage());
+        } catch (DataAccessException e) {
+            view.showMessage(DATABASE_DOWN);
+        }
+    }
+    // ------------------------------------------------------------------ sales screen
+
+    public void loadSales(SalesView view) {
+        try {
+            view.showSales(sales.listSales());
+        } catch (DataAccessException e) {
+            view.showError(DATABASE_DOWN);
+        }
+    }
 
 
 }
