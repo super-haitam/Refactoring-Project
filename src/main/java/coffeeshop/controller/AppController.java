@@ -7,6 +7,7 @@ import java.util.Optional;
 import java.util.List;
 import coffeeshop.domain.Product;
 import coffeeshop.domain.Sale;
+import coffeeshop.view.SalesView;
 import coffeeshop.view.OrderView;
 import coffeeshop.data.AccountRepository;
 import coffeeshop.data.ConnectionProvider;
@@ -409,7 +410,15 @@ public class AppController {
             view.showMessage(DATABASE_DOWN);
         }
     }
+    // ------------------------------------------------------------------ sales screen
 
+    public void loadSales(SalesView view) {
+        try {
+            view.showSales(sales.listSales());
+        } catch (DataAccessException e) {
+            view.showError(DATABASE_DOWN);
+        }
+    }
 
 
 }
