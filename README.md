@@ -1,37 +1,103 @@
-# Refactoring Project
+# Coffee Shop Management System: Refactoring Project
 
-A refactor of [Coffee-Shop-Management-System](https://github.com/xeolxz/Coffee-Shop-Management-System),
-a JavaFX + MySQL desktop app for running a coffee shop (sign in, food menu, orders, sales, employees).
+## Project overview
 
-The original app keeps everything in one package: each screen is an FXML file plus a controller
-that runs its own SQL, opens its own connections and handles navigation. This project rebuilds it
-as MVC with **one controller**, thin views, and a small set of design patterns, one layer at a time.
+This project is a refactoring of [Coffee-Shop-Management-System](https://github.com/xeolxz/Coffee-Shop-Management-System),
+a JavaFX + MySQL desktop application for running a coffee shop: staff accounts, food menu, orders,
+sales records and employee records.
 
-> **Status:** skeleton only. Every class is a stub with a short description of its job.
-> The code is moved over and refactored layer by layer in later pull requests.
+In the original application, each screen was an FXML file plus a controller that ran its own SQL,
+opened its own database connections and handled navigation, all in one package and with no tests.
+This project keeps the same features and the same database, but rebuilds the code as **MVC with a
+single controller**, thin views and a small set of design patterns, and adds 135 automated tests
+and a CI pipeline.
 
-## Build and run
+The application has two kinds of users:
 
-Requires JDK 17+ and Maven 3.8+. JavaFX and the MySQL driver are pulled in by Maven.
+| Actor | Can do |
+| --- | --- |
+| **Employee** | Sign up, sign in, reset password (username + PIN), take orders, manage the food menu, edit profile and password, sign out |
+| **Admin** | Everything an employee can, plus the dashboard, employee management and sales records |
+
+## Setup
+
+### Requirements
+
+- JDK 17 or newer
+- Maven 3.8 or newer (JavaFX and the MySQL driver are downloaded by Maven)
+- MySQL 8 (or MariaDB) running locally
+
+### 1. Get the code
 
 ```bash
-mvn verify          # compile and run the tests
-mvn javafx:run      # start the app
+git clone https://github.com/super-haitam/Refactoring-Project.git
+cd Refactoring-Project
 ```
 
-Database setup:
+### 2. Create the database
 
-1. Create the database with [`src/main/resources/db/schema.sql`](src/main/resources/db/schema.sql).
-2. Copy `src/main/resources/db.properties.example` to `db.properties` in the same folder and fill in
-   your MySQL URL, user and password. `db.properties` is git-ignored.
+```bash
+mysql -u root -p < src/main/resources/db/schema.sql
+```
 
-## Structure
+This creates the `coffeeshop` database and its tables. They are the same tables as in the original
+application, so an existing database from it also works.
+
+Sign-up only creates employee accounts, so create the first admin account by hand:
+
+```sql
+USE coffeeshop;
+INSERT INTO adminlogininfo (username, name, email, phone, password, pin)
+VALUES ('admin', 'Admin', 'admin@coffeeshop.local', '0600000000', 'admin', '1234');
+```
+
+### 3. Configure the connection
+
+Copy the example file and fill in your MySQL user and password:
+
+```bash
+cp src/main/resources/db.properties.example src/main/resources/db.properties
+```
+
+```properties
+db.url=jdbc:mysql://localhost:3306/coffeeshop
+db.user=root
+db.password=your-password
+```
+
+`db.properties` is git-ignored, so your password is never committed. If this file is missing, or
+MySQL is not running, the application shows *"Cannot reach the database"*.
+
+### 4. Build and run
+
+```bash
+mvn verify          # compile and run the 135 tests (no database needed)
+mvn javafx:run      # start the application
+```
+
+## Usage
+
+1. **Sign in.** Choose *Admin* or *Employee* on the login screen and enter a username and password
+   (for example `admin` / `admin` with the account created above).
+2. **Create an employee account.** Use *Sign Up* on the login screen. The new employee can sign in
+   at once and is also listed in the admin's *Employees* screen.
+3. **Forgot your password?** Use *Forgot password* with your username and recovery PIN.
+4. **Take an order** (*Order* screen). Add products from the menu or by product ID, change
+   quantities, then click *Proceed* and *Pay*. The sale is recorded with an order number.
+5. **Manage the food menu** (*Food Menu* screen). Add a product with its name, price, type and
+   image, or delete one.
+6. **Admin screens.** *Dashboard* shows the statistics, *Employees* adds, lists and deletes staff
+   records, and *Sales* lists every recorded sale. Employees who open these screens get
+   *Access denied*.
+7. **Settings.** Edit your profile or change your password, and sign out from the menu.
+
+## Architecture
 
 ```
 src/main/java/coffeeshop/
 ├── App.java            JavaFX entry point; hands the window to AppController
 ├── domain/             Plain data: Role, UserSession, AccountProfile, Product, ProductType,
-│                       CartLine, Cart, Employee, EmployeeCategory, BloodGroup, Sale
+│                       CartLine, Cart, Employee (+ Builder), EmployeeCategory, BloodGroup, Sale
 ├── order/              State pattern: Order, OrderState, BuildingState, AwaitingPaymentState
 ├── data/               Database access
 │                       ConnectionProvider (Singleton), JdbcRepository (Template Method),
@@ -40,16 +106,17 @@ src/main/java/coffeeshop/
 │                       AuthService, ProductService, EmployeeService, OrderService, SalesService
 ├── image/              Adapter: ProductImage, StoredImageAdapter, FileImageAdapter
 ├── controller/         AppController (the single controller) and Screen (every screen + its FXML)
-└── view/               One thin view class per FXML: @FXML fields, forwards events to AppController
+└── view/               One thin view class per FXML: reads inputs, shows results,
+                        forwards every event to AppController
 
 src/main/resources/
-├── coffeeshop/fxml/    FXML layouts (moved over screen by screen)
-├── coffeeshop/css/     Stylesheets (copied from the original app)
-├── coffeeshop/images/  Images (copied from the original app)
+├── coffeeshop/fxml/    FXML layouts
+├── coffeeshop/css/     Stylesheets
+├── coffeeshop/images/  Images
 ├── db/schema.sql       Database schema
 └── db.properties.example
 
-src/test/java/coffeeshop/   Unit tests, mirroring the main packages
+src/test/java/coffeeshop/   Unit tests (JUnit 5 + Mockito), mirroring the main packages
 ```
 
 ### How a request flows
@@ -63,7 +130,7 @@ FXML  ->  view (thin)  ->  AppController  ->  service (Facade)  ->  repository  
 - **Views** never run SQL or switch screens. They only read inputs and call `AppController`.
 - **AppController** owns the `UserSession`, moves between `Screen`s and blocks admin-only screens
   (dashboard, employees, sales) for employees.
-- **Services** hide the repositories, validation and order logic behind a few simple methods. They also check their inputs with plain `validate(...)` methods.
+- **Services** hide the repositories, validation and order logic behind a few simple methods.
 - **Repositories** extend `JdbcRepository`, which handles connections, statements and closing,
   so each repository only binds parameters and maps rows.
 
@@ -75,10 +142,17 @@ FXML  ->  view (thin)  ->  AppController  ->  service (Facade)  ->  repository  
 | Template Method | `data.JdbcRepository` | Same open/prepare/execute/close code repeated in every controller |
 | Facade | `service.*` | Controllers talking to the database directly |
 | State | `order.*` | Order flow tracked with flags and a database table as the cart |
+| Builder | `domain.Employee.Builder` | Employee created with a long list of positional arguments |
 | Adapter | `image.*` | Blob/file/Image conversion code duplicated across screens |
 
-## Refactoring plan
+## Tests and CI
 
-1. **MVC base layer:** domain classes, repositories, services, `AppController` + `Screen`, thin views.
-2. **Must-have patterns:** Singleton, Template Method, Facade.
-3. **Second layer:** State, Builder (`Employee.Builder`), Adapter.
+- `mvn verify` runs 135 unit tests (domain 56, data 36, service 43). They use Mockito stubs
+  instead of MySQL, so they run in a few seconds without a database.
+- GitHub Actions (`.github/workflows/ci.yml`) builds the project and runs the tests on every push
+  and pull request to `main`. Pushing a tag such as `v1.0.0` also publishes a release.
+
+## Known limitations (kept from the original application)
+
+- Every employee, not only the admin, can change the food menu.
+- The dashboard statistics are fixed values, not computed from the sales.
