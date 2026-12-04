@@ -51,6 +51,14 @@ INSERT INTO adminlogininfo (username, name, email, phone, password, pin)
 VALUES ('admin', 'Admin', 'admin@coffeeshop.local', '0600000000', 'admin', '1234');
 ```
 
+| Table | Holds | Used by |
+| --- | --- | --- |
+| `adminlogininfo` | Admin login accounts (username, password, PIN) | `AccountRepository` |
+| `employeelogininfo` | Employee login accounts, created by Sign Up | `AccountRepository` |
+| `allemployeeinfo` | Staff records shown in the Employees screen | `EmployeeRepository` |
+| `allfoodmenu` | Products: ID, name, price, type, image | `ProductRepository` |
+| `salesinfo` | One row per paid order: order number, date, amount | `SaleRepository` |
+
 ### 3. Configure the connection
 
 Copy the example file and fill in your MySQL user and password:
