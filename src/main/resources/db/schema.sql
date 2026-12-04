@@ -42,15 +42,6 @@ CREATE TABLE IF NOT EXISTS allfoodmenu (
     ProductImage LONGBLOB
 );
 
--- Cart of the order in progress. The refactor moves this into memory (domain.Cart),
--- after which this table can be dropped.
-CREATE TABLE IF NOT EXISTS orderinfo (
-    ID       VARCHAR(20)  PRIMARY KEY,
-    name     VARCHAR(100) NOT NULL,
-    quantity INT          NOT NULL,
-    price    INT          NOT NULL
-);
-
 CREATE TABLE IF NOT EXISTS salesinfo (
     orderNo     VARCHAR(20) PRIMARY KEY,
     date        VARCHAR(20) NOT NULL,

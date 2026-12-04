@@ -34,7 +34,6 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
-import javafx.scene.control.Label;
 import javafx.stage.Stage;
 import java.util.ArrayList;
 import coffeeshop.domain.Employee;
@@ -129,11 +128,6 @@ public class AppController {
      */
     public void showPane(Screen pane) {
         Screen allowed = pane.isAdminOnly() && !session.isAdmin() ? Screen.ACCESS_DENIED : pane;
-        if (getClass().getResource(allowed.fxmlPath()) == null) {
-            // TODO: remove once every pane is moved over
-            shellView.setContent(new Label("This screen is moved over in the next step"));
-            return;
-        }
         shellView.setContent(load(allowed));
     }
 
@@ -175,8 +169,13 @@ public class AppController {
             if (!view.isEmployeeSelected()) {
                 throw new ValidationException("Choose Employee first");
             }
+
             auth.signUp(view.getName(), view.getEmail(), view.getPhone(),
                     view.getUsername(), view.getPassword(), view.getPin());
+            employees.registerSignedUpEmployee(view.getName(), view.getEmail(), view.getPhone());   // AT12
+            view.clearFields();
+            view.showMessage("Signed up successfully");
+
             view.clearFields();
             view.showMessage("Signed up successfully");
         } catch (ValidationException e) {
