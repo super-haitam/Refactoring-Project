@@ -175,8 +175,13 @@ public class AppController {
             if (!view.isEmployeeSelected()) {
                 throw new ValidationException("Choose Employee first");
             }
+
             auth.signUp(view.getName(), view.getEmail(), view.getPhone(),
                     view.getUsername(), view.getPassword(), view.getPin());
+            employees.registerSignedUpEmployee(view.getName(), view.getEmail(), view.getPhone());   // AT12
+            view.clearFields();
+            view.showMessage("Signed up successfully");
+
             view.clearFields();
             view.showMessage("Signed up successfully");
         } catch (ValidationException e) {
