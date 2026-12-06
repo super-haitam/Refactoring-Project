@@ -6,10 +6,6 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 
-/**
- * View for settings.fxml: the signed-in user's name, email and phone, and a
- * password change.
- */
 public class SettingsView {
 
     private final AppController app;

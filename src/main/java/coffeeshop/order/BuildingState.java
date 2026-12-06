@@ -6,13 +6,8 @@ import java.util.function.Consumer;
 import coffeeshop.domain.Product;
 import coffeeshop.domain.Sale;
 
-/**
- * State pattern, a <b>Concrete State</b>: the order is being built. The cart can be changed
- * freely; Proceed closes it; Pay is refused because there is no order number or total yet.
- */
 public final class BuildingState implements OrderState {
 
-    /** The state has no fields, so one shared object is enough. */
     static final BuildingState INSTANCE = new BuildingState();
 
     private static final Random RANDOM = new Random();
@@ -40,7 +35,6 @@ public final class BuildingState implements OrderState {
         order.getCart().clear();
     }
 
-    /** Gives the order its number ("OCF-" + random number below 1000, as in the original). */
     @Override
     public void proceed(Order order) {
         if (order.getCart().isEmpty()) {
@@ -50,7 +44,6 @@ public final class BuildingState implements OrderState {
         order.setState(AwaitingPaymentState.INSTANCE);
     }
 
-    /** Nothing to go back from: same as Clear. */
     @Override
     public void cancel(Order order) {
         order.getCart().clear();

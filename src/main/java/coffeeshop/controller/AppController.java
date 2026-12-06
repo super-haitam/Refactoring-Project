@@ -38,13 +38,7 @@ import javafx.stage.Stage;
 import java.util.ArrayList;
 import coffeeshop.domain.Employee;
 import coffeeshop.view.EmployeesView;import coffeeshop.view.FoodMenuView;
-/**
- * The single controller of the MVC design.
- *
- * Views forward every user action here. For each action it reads the inputs from the view,
- * calls one service method, and tells the view what to show. It is also the only class that
- * loads FXML and switches screens, and it keeps the signed-in UserSession.
- */
+
 public class AppController {
 
     private static final String DATABASE_DOWN = "Cannot reach the database";
@@ -78,7 +72,6 @@ public class AppController {
 
     // ------------------------------------------------------------------ navigation
 
-    /** Opens the login window with the sign-in form. */
     public void start() {
         Scene scene = new Scene(load(Screen.LOGIN));
         scene.getStylesheets().add(stylesheet("login.css"));
@@ -87,17 +80,14 @@ public class AppController {
         loginStage.show();
     }
 
-    /** Called by LoginView when it is created, so forms can be put into it. */
     public void setLoginView(LoginView view) {
         this.loginView = view;
     }
 
-    /** SIGN IN / SIGN UP buttons of the login window: slides the form panel and shows that form. */
     public void showLoginForm(Screen form) {
         loginView.showForm(load(form), form == Screen.SIGN_UP);
     }
 
-    /** "Forget password?" link: opens the reset form in its own window, as the original did. */
     public void openForgetPassword() {
         Stage stage = new Stage();
         stage.setTitle("Reset Password");
@@ -105,7 +95,6 @@ public class AppController {
         stage.show();
     }
 
-    /** After a successful sign in: opens the main window and hides the login window. */
     private void openMainShell() {
         shellStage = new Stage();
         shellStage.setTitle("Dashboard");
@@ -117,21 +106,15 @@ public class AppController {
         shellStage.show();
     }
 
-    /** Called by MainShellView when it is created, so panes can be put into it. */
     public void setShellView(MainShellView view) {
         this.shellView = view;
     }
 
-    /**
-     * Side menu buttons. The admin check is done here, once, instead of in every button handler:
-     * an employee who opens an admin-only pane gets the access-denied pane.
-     */
     public void showPane(Screen pane) {
         Screen allowed = pane.isAdminOnly() && !session.isAdmin() ? Screen.ACCESS_DENIED : pane;
         shellView.setContent(load(allowed));
     }
 
-    /** Sign out button: asks first, then closes the main window and shows the login window again. */
     public void signOut() {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
         alert.setTitle("Sign Out");
@@ -209,10 +192,6 @@ public class AppController {
 
     // ------------------------------------------------------------------ FXML loading
 
-    /**
-     * Loads a screen's FXML. The controller factory creates the view named in fx:controller
-     * and hands it this AppController, so every view talks to the same controller.
-     */
     Parent load(Screen screen) {
         URL url = getClass().getResource(screen.fxmlPath());
         if (url == null) {
@@ -250,7 +229,6 @@ public class AppController {
         }
     }
 
-    /** Add button: the typed ID if there is one, else the rows selected in the menu. */
     public void addToOrder(OrderView view) {
         orderAction(view, () -> {
             String id = view.getTypedProductId();
@@ -267,22 +245,16 @@ public class AppController {
         });
     }
 
-    /** The + and - buttons. */
     public void changeQuantity(OrderView view, int delta) {
         Product product = view.getSelectedCartProduct();
         orderAction(view, () -> orders.changeQuantity(product, delta));
         view.selectCartProduct(product);
     }
 
-    /** Remove button: removes the selected cart line. */
     public void removeFromOrder(OrderView view) {
         orderAction(view, () -> orders.removeLine(view.getSelectedCartProduct()));
     }
 
-    /**
-     * Clear buttons: empties the cart. After Proceed the cart is locked, so Clear cancels
-     * the order number instead and the cart can be changed again.
-     */
     public void clearOrder(OrderView view) {
         orderAction(view, () -> {
             view.clearTypedProductId();
@@ -305,10 +277,6 @@ public class AppController {
         });
     }
 
-    /**
-     * Runs one order action. A refused action (wrong state or bad input) or a database
-     * problem is shown as a message; the order number label is refreshed in every case.
-     */
     private void orderAction(OrderView view, Runnable action) {
         try {
             action.run();
@@ -345,7 +313,6 @@ public class AppController {
         }
     }
 
-    /** Delete button: the typed ID if there is one, else the selected rows. */
     public void deleteProducts(FoodMenuView view) {
         List<String> ids = new ArrayList<>();
         String typed = view.getIdToDelete();

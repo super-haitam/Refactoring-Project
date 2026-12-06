@@ -6,13 +6,8 @@ import java.util.function.Consumer;
 import coffeeshop.domain.Product;
 import coffeeshop.domain.Sale;
 
-/**
- * State pattern, a <b>Concrete State</b>: Proceed was pressed. The order has its number and
- * its total is fixed, so the cart is locked. Only Pay or Cancel are allowed.
- */
 public final class AwaitingPaymentState implements OrderState {
 
-    /** The state has no fields, so one shared object is enough. */
     static final AwaitingPaymentState INSTANCE = new AwaitingPaymentState();
 
     private AwaitingPaymentState() {
@@ -43,17 +38,12 @@ public final class AwaitingPaymentState implements OrderState {
         throw new IllegalStateException("Order " + order.getOrderNo() + " is already waiting for payment");
     }
 
-    /** Back to building, with the same lines in the cart. The number is dropped. */
     @Override
     public void cancel(Order order) {
         order.setOrderNo(null);
         order.setState(BuildingState.INSTANCE);
     }
 
-    /**
-     * Builds the sale (today, order number, total) and gives it to {@code recorder} to save.
-     * Only once that worked does the order start again empty, so a failed save loses nothing.
-     */
     @Override
     public Sale pay(Order order, Consumer<Sale> recorder) {
         Sale sale = new Sale(LocalDate.now(), order.getOrderNo(), order.getTotal());

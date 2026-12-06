@@ -20,7 +20,6 @@ import coffeeshop.data.ProductRepository;
 import coffeeshop.domain.Product;
 import coffeeshop.domain.ProductType;
 
-/** ProductService with a stubbed ProductRepository. */
 class ProductServiceTest {
 
     private static final byte[] IMAGE = {1, 2, 3};

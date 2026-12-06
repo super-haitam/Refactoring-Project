@@ -3,7 +3,6 @@ package coffeeshop.view;
 import coffeeshop.domain.Role;
 import javafx.scene.control.ToggleButton;
 
-/** The Admin / Employee toggle pair used on the sign-in and reset-password forms. */
 final class RoleToggles {
 
     private RoleToggles() {

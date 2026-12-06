@@ -8,9 +8,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Template Method: fixes the steps of every query (open connection, prepare, bind, execute, map rows, close) and leaves binding and row mapping to subclasses.
- */
 public abstract class JdbcRepository<T> {
     // Dependency injection db connection
     private final ConnectionProvider db;

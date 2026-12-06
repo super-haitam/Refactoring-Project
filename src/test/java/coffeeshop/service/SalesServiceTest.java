@@ -15,7 +15,6 @@ import coffeeshop.data.EmployeeRepository;
 import coffeeshop.data.SaleRepository;
 import coffeeshop.domain.Sale;
 
-/** SalesService with stubbed SaleRepository and EmployeeRepository. */
 class SalesServiceTest {
 
     private SaleRepository sales;

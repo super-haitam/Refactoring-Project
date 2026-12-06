@@ -13,9 +13,6 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
 
-/**
- * View for sales.fxml (admin only): every paid order.
- */
 public class SalesView {
 
     private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("dd MMM,yyyy");

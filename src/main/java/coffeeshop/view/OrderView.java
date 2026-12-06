@@ -19,11 +19,6 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.ImageView;
 
-/**
- * View for order.fxml: the menu on the left, the cart on the right.
- * Every button calls AppController; the cart table and the total are bound to the
- * Cart of the current order, so they update by themselves.
- */
 public class OrderView {
 
     private static final double IMAGE_WIDTH = 150;
@@ -124,7 +119,6 @@ public class OrderView {
 
     // ---- what AppController reads ----
 
-    /** The ID typed in the text field ("" if none). */
     public String getTypedProductId() {
         return productID.getText();
     }
@@ -133,7 +127,6 @@ public class OrderView {
         return List.copyOf(MenuTable.getSelectionModel().getSelectedItems());
     }
 
-    /** The product of the selected cart line, or null. */
     public Product getSelectedCartProduct() {
         CartLine line = cartTable.getSelectionModel().getSelectedItem();
         return line == null ? null : line.getProduct();
@@ -145,18 +138,15 @@ public class OrderView {
         MenuTable.getItems().setAll(products);
     }
 
-    /** Binds the cart table and the total to the order's cart, once. */
     public void showCart(Cart cart) {
         cartTable.setItems(cart.getLines());
         totalAmount.textProperty().bind(cart.totalProperty().asString());
     }
 
-    /** The order number after Proceed, empty while the order is being built. */
     public void showOrderNo(String number) {
         orderNo.setText(number == null ? "" : number);
     }
 
-    /** Keeps the same product selected after its line was replaced by + or -. */
     public void selectCartProduct(Product product) {
         cartTable.getItems().stream()
                 .filter(line -> line.getProduct().equals(product))
@@ -182,7 +172,6 @@ public class OrderView {
         alert.showAndWait();
     }
 
-    /** Shows a product's picture in the menu table, through the image Adapter. */
     private static final class ProductImageCell extends TableCell<Product, Product> {
         private final ImageView view = new ImageView();
 

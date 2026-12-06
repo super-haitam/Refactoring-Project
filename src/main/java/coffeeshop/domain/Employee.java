@@ -2,14 +2,6 @@ package coffeeshop.domain;
 
 import java.time.LocalDate;
 
-/**
- * A staff record (table {@code allemployeeinfo}): id, name, email, phone, address, category,
- * blood group and joining date. Two employees are equal when they have the same id.
- *
- * <p><b>Builder pattern.</b> The original {@code AllEmployeeInfo} took eight Strings in a row,
- * easy to pass in the wrong order. Here an employee is made only through {@link #builder()},
- * which names every field, and category, blood group and date have their own types.
- */
 public final class Employee {
 
     private final String id;
@@ -44,32 +36,26 @@ public final class Employee {
         return name;
     }
 
-    /** Email, or {@code ""} if none was given. */
     public String getEmail() {
         return email;
     }
 
-    /** Phone, or {@code ""} if none was given. */
     public String getPhone() {
         return phone;
     }
 
-    /** Address, or {@code ""} if none was given. */
     public String getAddress() {
         return address;
     }
 
-    /** Category, or {@code null} if none was given. */
     public EmployeeCategory getCategory() {
         return category;
     }
 
-    /** Blood group, or {@code null} if none was given. */
     public BloodGroup getBloodGroup() {
         return bloodGroup;
     }
 
-    /** Joining date, or {@code null} if none was given. */
     public LocalDate getJoiningDate() {
         return joiningDate;
     }
@@ -89,10 +75,6 @@ public final class Employee {
         return "Employee[" + id + ", " + name + ", " + category + "]";
     }
 
-    /**
-     * Builds an {@link Employee} one named field at a time. Only id and name are required;
-     * text fields left unset become {@code ""}, the others stay {@code null}.
-     */
     public static final class Builder {
 
         private String id;
@@ -147,9 +129,6 @@ public final class Employee {
             return this;
         }
 
-        /**
-         * @throws IllegalArgumentException if id or name is missing
-         */
         public Employee build() {
             return new Employee(this);
         }

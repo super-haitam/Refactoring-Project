@@ -23,11 +23,6 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-/**
- * Both adapters, with a small picture made in the test. JavaFX can only decode images once
- * its toolkit is started, so the tests that build an {@link Image} start it first, and are
- * skipped (not failed) on a machine with no screen, such as a CI server.
- */
 class ImageAdapterTest {
 
     private static boolean javafxReady;
@@ -87,7 +82,6 @@ class ImageAdapterTest {
         assertThrows(UncheckedIOException.class, adapter::readBytes);
     }
 
-    /** A plain red PNG of the given size, as bytes. */
     private static byte[] makePng(int width, int height) throws IOException {
         BufferedImage picture = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
         for (int x = 0; x < width; x++) {

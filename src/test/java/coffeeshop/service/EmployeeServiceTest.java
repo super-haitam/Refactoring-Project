@@ -20,7 +20,6 @@ import coffeeshop.domain.BloodGroup;
 import coffeeshop.domain.Employee;
 import coffeeshop.domain.EmployeeCategory;
 
-/** EmployeeService with a stubbed EmployeeRepository. */
 class EmployeeServiceTest {
 
     private static final LocalDate JOINED = LocalDate.of(2025, 3, 14);

@@ -7,10 +7,6 @@ import javafx.scene.Parent;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 
-/**
- * View for main-shell.fxml: the main window. The side menu buttons ask AppController
- * for a pane; AppController checks the role and puts the pane in mainContent.
- */
 public class MainShellView {
 
     private final AppController app;
@@ -66,13 +62,11 @@ public class MainShellView {
         app.signOut();
     }
 
-    /** The name and role shown at the top of the side menu. */
     public void showUser(String username, String role) {
         showUsername.setText(" " + username);
         logintype.setText(role);
     }
 
-    /** Replaces the pane on the right. */
     public void setContent(Parent pane) {
         mainContent.getChildren().setAll(pane);
     }

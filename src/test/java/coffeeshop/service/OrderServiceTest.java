@@ -21,10 +21,6 @@ import coffeeshop.domain.Product;
 import coffeeshop.domain.ProductType;
 import coffeeshop.domain.Sale;
 
-/**
- * OrderService with stubbed ProductRepository and SaleRepository. The real Order (State
- * pattern) is used, so these tests also check that the facade and the states work together.
- */
 class OrderServiceTest {
 
     private final Product latte = new Product("P1", "Latte", 25, ProductType.COFFEE);

@@ -8,13 +8,8 @@ import javafx.scene.Parent;
 import javafx.scene.layout.VBox;
 import javafx.util.Duration;
 
-/**
- * View for login.fxml: the login window. A form panel (vbox) slides over the
- * background picture and holds the sign-in or sign-up form.
- */
 public class LoginView {
 
-    /** Panel x position on the left (sign in) and on the right (sign up), as in the original. */
     private static final double LEFT = 20;
     private static final double RIGHT = 420;
 
@@ -43,7 +38,6 @@ public class LoginView {
         app.showLoginForm(Screen.SIGN_UP);
     }
 
-    /** Slides the panel left or right, then puts the form in it. */
     public void showForm(Parent form, boolean onTheRight) {
         TranslateTransition slide = new TranslateTransition(Duration.seconds(0.6), vbox);
         slide.setToX(onTheRight ? RIGHT : LEFT);

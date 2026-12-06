@@ -18,16 +18,11 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.ImageView;
 import javafx.stage.FileChooser;
 
-/**
- * View for food-menu.fxml: the product table, the form to add a product with its
- * picture, and delete by typed ID or selected rows.
- */
 public class FoodMenuView {
 
     private final AppController app;
     private final FileChooser imageChooser = new FileChooser();
 
-    /** The picture the user chose, wrapped by the Adapter; null until one is chosen. */
     private FileImageAdapter chosenImage;
 
     @FXML
@@ -125,12 +120,10 @@ public class FoodMenuView {
         return productType.getValue();
     }
 
-    /** The chosen picture's bytes, or null if none was chosen. */
     public byte[] getImageBytes() {
         return chosenImage == null ? null : chosenImage.readBytes();
     }
 
-    /** The ID typed in the delete field ("" if none). */
     public String getIdToDelete() {
         return deleteProduct.getText();
     }
@@ -149,7 +142,6 @@ public class FoodMenuView {
         FoodAddTable.getItems().add(product);
     }
 
-    /** Removes the rows whose product has one of these IDs. */
     public void removeFromTable(List<String> ids) {
         FoodAddTable.getItems().removeIf(p -> ids.contains(p.getId()));
         deleteProduct.clear();

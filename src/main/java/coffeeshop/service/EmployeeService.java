@@ -9,7 +9,6 @@ import coffeeshop.domain.EmployeeCategory;
 
 
 public class EmployeeService {
-    /** Category given to an employee who created their own account by signing up. */
     static final EmployeeCategory SIGN_UP_CATEGORY = EmployeeCategory.ATTENDANT;
 
     private final EmployeeRepository employees;
@@ -41,12 +40,6 @@ public class EmployeeService {
         return employee;
     }
 
-    /**
-     * Creates the staff record (allemployeeinfo) of an employee who signed up,
-     * so that the admin sees them in the Employees screen.
-     * The login account (employeelogininfo) is saved by AuthService.
-     * If a record with the same ID already exists, it is returned unchanged.
-     */
     public Employee registerSignedUpEmployee(String name, String email, String phone) {
         String id = makeId(name, phone);
         for (Employee existing : employees.findAll()) {

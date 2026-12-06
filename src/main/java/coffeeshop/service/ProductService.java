@@ -24,11 +24,6 @@ public class ProductService {
         return product;
     }
 
-    /**
-     * Deletes the product with this ID.
-     *
-     * @throws ValidationException if no ID is given or no product has it
-     */
     public void deleteProduct(String id) {
         InputChecks.requireFilled("Select a product to delete", id);
         if (!products.delete(id.trim())) {

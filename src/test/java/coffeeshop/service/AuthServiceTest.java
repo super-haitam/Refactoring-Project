@@ -21,10 +21,6 @@ import coffeeshop.domain.AccountProfile;
 import coffeeshop.domain.Role;
 import coffeeshop.domain.UserSession;
 
-/**
- * AuthService with a stubbed AccountRepository: no database. Each test says what the
- * repository answers, calls the service, then checks the result or what was sent to the repository.
- */
 class AuthServiceTest {
 
     private AccountRepository accounts;
@@ -35,8 +31,6 @@ class AuthServiceTest {
         accounts = mock(AccountRepository.class);
         auth = new AuthService(accounts);
     }
-
-    // ---- login ----
 
     @Test
     void loginWithRightPasswordGivesASession() {
@@ -62,8 +56,6 @@ class AuthServiceTest {
         verifyNoInteractions(accounts);
     }
 
-    // ---- sign up ----
-
     @Test
     void signUpSavesAnEmployeeAccount() {
         auth.signUp("Sara", "s@x.com", "0612", "sara", "pw", "1234");
@@ -86,8 +78,6 @@ class AuthServiceTest {
         verifyNoInteractions(accounts);
     }
 
-    // ---- forgot password ----
-
     @Test
     void resetPasswordWithRightPinWorks() {
         when(accounts.resetPassword(Role.EMPLOYEE, "sara", "1234", "new")).thenReturn(true);
@@ -109,8 +99,6 @@ class AuthServiceTest {
         assertMessage(AuthService.NO_MATCH, () -> auth.resetPassword(Role.EMPLOYEE, "sara", "1234", "new", "neW"));
         verifyNoInteractions(accounts);
     }
-
-    // ---- settings ----
 
     private final UserSession sara = new UserSession(Role.EMPLOYEE, "sara");
     private final AccountProfile saraProfile = new AccountProfile("Sara", "s@x.com", "0612", "sara", "1234");

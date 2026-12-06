@@ -1,9 +1,5 @@
 package coffeeshop.domain;
 
-/**
- * Category of a {@link Product}, stored as its label in the {@code ProductType} column of {@code allfoodmenu}.
- * Labels are the items of the food menu combo box in the original app.
- */
 public enum ProductType {
     COFFEE("Coffee"),
     LIGHT_SNACKS("Light Snacks"),
