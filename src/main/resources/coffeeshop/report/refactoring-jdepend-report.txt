@@ -1,0 +1,544 @@
+
+--------------------------------------------------
+- Package: coffeeshop
+--------------------------------------------------
+
+Stats:
+    Total Classes: 2
+    Concrete Classes: 2
+    Abstract Classes: 0
+
+    Ca: 0
+    Ce: 4
+
+    A: 0
+    I: 1
+    D: 0
+
+Abstract Classes:
+
+Concrete Classes:
+    coffeeshop.App
+    coffeeshop.Launcher
+
+Depends Upon:
+    coffeeshop.controller
+    java.lang
+    javafx.application
+    javafx.stage
+
+Used By:
+    Not used by any packages.
+
+--------------------------------------------------
+- Package: coffeeshop.controller
+--------------------------------------------------
+
+Stats:
+    Total Classes: 2
+    Concrete Classes: 2
+    Abstract Classes: 0
+
+    Ca: 2
+    Ce: 16
+
+    A: 0
+    I: 0,89
+    D: 0,11
+
+Abstract Classes:
+
+Concrete Classes:
+    coffeeshop.controller.AppController
+    coffeeshop.controller.Screen
+
+Depends Upon:
+    coffeeshop.data
+    coffeeshop.domain
+    coffeeshop.order
+    coffeeshop.service
+    coffeeshop.view
+    java.io
+    java.lang
+    java.lang.invoke
+    java.lang.reflect
+    java.net
+    java.util
+    javafx.collections
+    javafx.fxml
+    javafx.scene
+    javafx.scene.control
+    javafx.stage
+
+Used By:
+    coffeeshop
+    coffeeshop.view
+
+--------------------------------------------------
+- Package: coffeeshop.data
+--------------------------------------------------
+
+Stats:
+    Total Classes: 8
+    Concrete Classes: 7
+    Abstract Classes: 1
+
+    Ca: 2
+    Ce: 9
+
+    A: 0,12
+    I: 0,82
+    D: 0,06
+
+Abstract Classes:
+    coffeeshop.data.JdbcRepository
+
+Concrete Classes:
+    coffeeshop.data.AccountRepository
+    coffeeshop.data.AccountRepository$1
+    coffeeshop.data.ConnectionProvider
+    coffeeshop.data.DataAccessException
+    coffeeshop.data.EmployeeRepository
+    coffeeshop.data.ProductRepository
+    coffeeshop.data.SaleRepository
+
+Depends Upon:
+    coffeeshop.domain
+    java.io
+    java.lang
+    java.lang.invoke
+    java.sql
+    java.time
+    java.time.format
+    java.util
+    java.util.stream
+
+Used By:
+    coffeeshop.controller
+    coffeeshop.service
+
+--------------------------------------------------
+- Package: coffeeshop.domain
+--------------------------------------------------
+
+Stats:
+    Total Classes: 14
+    Concrete Classes: 14
+    Abstract Classes: 0
+
+    Ca: 5
+    Ce: 8
+
+    A: 0
+    I: 0,62
+    D: 0,38
+
+Abstract Classes:
+
+Concrete Classes:
+    coffeeshop.domain.AccountProfile
+    coffeeshop.domain.BloodGroup
+    coffeeshop.domain.Cart
+    coffeeshop.domain.CartLine
+    coffeeshop.domain.Checks
+    coffeeshop.domain.Employee
+    coffeeshop.domain.Employee$Builder
+    coffeeshop.domain.EmployeeCategory
+    coffeeshop.domain.Labels
+    coffeeshop.domain.Product
+    coffeeshop.domain.ProductType
+    coffeeshop.domain.Role
+    coffeeshop.domain.Sale
+    coffeeshop.domain.UserSession
+
+Depends Upon:
+    java.lang
+    java.lang.invoke
+    java.time
+    java.util
+    java.util.function
+    java.util.stream
+    javafx.beans.property
+    javafx.collections
+
+Used By:
+    coffeeshop.controller
+    coffeeshop.data
+    coffeeshop.order
+    coffeeshop.service
+    coffeeshop.view
+
+--------------------------------------------------
+- Package: coffeeshop.image
+--------------------------------------------------
+
+Stats:
+    Total Classes: 3
+    Concrete Classes: 2
+    Abstract Classes: 1
+
+    Ca: 1
+    Ce: 7
+
+    A: 0,33
+    I: 0,88
+    D: 0,21
+
+Abstract Classes:
+    coffeeshop.image.ProductImage
+
+Concrete Classes:
+    coffeeshop.image.FileImageAdapter
+    coffeeshop.image.StoredImageAdapter
+
+Depends Upon:
+    java.io
+    java.lang
+    java.lang.invoke
+    java.net
+    java.nio.file
+    java.util
+    javafx.scene.image
+
+Used By:
+    coffeeshop.view
+
+--------------------------------------------------
+- Package: coffeeshop.order
+--------------------------------------------------
+
+Stats:
+    Total Classes: 4
+    Concrete Classes: 3
+    Abstract Classes: 1
+
+    Ca: 2
+    Ce: 6
+
+    A: 0,25
+    I: 0,75
+    D: 0
+
+Abstract Classes:
+    coffeeshop.order.OrderState
+
+Concrete Classes:
+    coffeeshop.order.AwaitingPaymentState
+    coffeeshop.order.BuildingState
+    coffeeshop.order.Order
+
+Depends Upon:
+    coffeeshop.domain
+    java.lang
+    java.lang.invoke
+    java.time
+    java.util
+    java.util.function
+
+Used By:
+    coffeeshop.controller
+    coffeeshop.service
+
+--------------------------------------------------
+- Package: coffeeshop.service
+--------------------------------------------------
+
+Stats:
+    Total Classes: 7
+    Concrete Classes: 7
+    Abstract Classes: 0
+
+    Ca: 1
+    Ce: 7
+
+    A: 0
+    I: 0,88
+    D: 0,12
+
+Abstract Classes:
+
+Concrete Classes:
+    coffeeshop.service.AuthService
+    coffeeshop.service.EmployeeService
+    coffeeshop.service.InputChecks
+    coffeeshop.service.OrderService
+    coffeeshop.service.ProductService
+    coffeeshop.service.SalesService
+    coffeeshop.service.ValidationException
+
+Depends Upon:
+    coffeeshop.data
+    coffeeshop.domain
+    coffeeshop.order
+    java.lang
+    java.lang.invoke
+    java.time
+    java.util
+
+Used By:
+    coffeeshop.controller
+
+--------------------------------------------------
+- Package: coffeeshop.view
+--------------------------------------------------
+
+Stats:
+    Total Classes: 17
+    Concrete Classes: 17
+    Abstract Classes: 0
+
+    Ca: 1
+    Ce: 24
+
+    A: 0
+    I: 0,96
+    D: 0,04
+
+Abstract Classes:
+
+Concrete Classes:
+    coffeeshop.view.AccessDeniedView
+    coffeeshop.view.Clock
+    coffeeshop.view.DashboardView
+    coffeeshop.view.EmployeesView
+    coffeeshop.view.FoodMenuView
+    coffeeshop.view.ForgetPasswordView
+    coffeeshop.view.LoginView
+    coffeeshop.view.MainShellView
+    coffeeshop.view.OrderView
+    coffeeshop.view.OrderView$ProductImageCell
+    coffeeshop.view.ProductImageCell
+    coffeeshop.view.RoleToggles
+    coffeeshop.view.SalesView
+    coffeeshop.view.SalesView$1
+    coffeeshop.view.SettingsView
+    coffeeshop.view.SignInView
+    coffeeshop.view.SignUpView
+
+Depends Upon:
+    coffeeshop.controller
+    coffeeshop.domain
+    coffeeshop.image
+    java.io
+    java.lang
+    java.lang.invoke
+    java.time
+    java.time.format
+    java.util
+    java.util.stream
+    javafx.animation
+    javafx.beans.property
+    javafx.beans.value
+    javafx.collections
+    javafx.event
+    javafx.fxml
+    javafx.scene
+    javafx.scene.chart
+    javafx.scene.control
+    javafx.scene.control.cell
+    javafx.scene.image
+    javafx.scene.layout
+    javafx.stage
+    javafx.util
+
+Used By:
+    coffeeshop.controller
+
+--------------------------------------------------
+- Package: java.io
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
+- Package: java.lang
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
+- Package: java.lang.invoke
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
+- Package: java.lang.reflect
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
+- Package: java.net
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
+- Package: java.nio.file
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
+- Package: java.sql
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
+- Package: java.time
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
+- Package: java.time.format
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
+- Package: java.util
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
+- Package: java.util.function
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
+- Package: java.util.stream
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
+- Package: javafx.animation
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
+- Package: javafx.application
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
+- Package: javafx.beans.property
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
+- Package: javafx.beans.value
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
+- Package: javafx.collections
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
+- Package: javafx.event
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
+- Package: javafx.fxml
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
+- Package: javafx.scene
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
+- Package: javafx.scene.chart
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
+- Package: javafx.scene.control
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
+- Package: javafx.scene.control.cell
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
+- Package: javafx.scene.image
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
+- Package: javafx.scene.layout
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
+- Package: javafx.stage
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
+- Package: javafx.util
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+
+--------------------------------------------------
+- Package Dependency Cycles:
+--------------------------------------------------
+
+coffeeshop
+    |
+    |-> coffeeshop.controller
+    |   coffeeshop.view
+    |-> coffeeshop.controller
+
+coffeeshop.controller
+    |
+    |   coffeeshop.view
+    |-> coffeeshop.controller
+
+coffeeshop.view
+    |
+    |   coffeeshop.controller
+    |-> coffeeshop.view
+
+
+--------------------------------------------------
+- Summary:
+--------------------------------------------------
+
+Name, Class Count, Abstract Class Count, Ca, Ce, A, I, D, V:
+
+coffeeshop,2,0,0,4,0,1,0,1
+coffeeshop.controller,2,0,2,16,0,0,89,0,11,1
+coffeeshop.data,8,1,2,9,0,12,0,82,0,06,1
+coffeeshop.domain,14,0,5,8,0,0,62,0,38,1
+coffeeshop.image,3,1,1,7,0,33,0,88,0,21,1
+coffeeshop.order,4,1,2,6,0,25,0,75,0,1
+coffeeshop.service,7,0,1,7,0,0,88,0,12,1
+coffeeshop.view,17,0,1,24,0,0,96,0,04,1
+java.io,0,0,4,0,0,0,1,1
+java.lang,0,0,8,0,0,0,1,1
+java.lang.invoke,0,0,7,0,0,0,1,1
+java.lang.reflect,0,0,1,0,0,0,1,1
+java.net,0,0,2,0,0,0,1,1
+java.nio.file,0,0,1,0,0,0,1,1
+java.sql,0,0,1,0,0,0,1,1
+java.time,0,0,5,0,0,0,1,1
+java.time.format,0,0,2,0,0,0,1,1
+java.util,0,0,7,0,0,0,1,1
+java.util.function,0,0,2,0,0,0,1,1
+java.util.stream,0,0,3,0,0,0,1,1
+javafx.animation,0,0,1,0,0,0,1,1
+javafx.application,0,0,1,0,0,0,1,1
+javafx.beans.property,0,0,2,0,0,0,1,1
+javafx.beans.value,0,0,1,0,0,0,1,1
+javafx.collections,0,0,3,0,0,0,1,1
+javafx.event,0,0,1,0,0,0,1,1
+javafx.fxml,0,0,2,0,0,0,1,1
+javafx.scene,0,0,2,0,0,0,1,1
+javafx.scene.chart,0,0,1,0,0,0,1,1
+javafx.scene.control,0,0,2,0,0,0,1,1
+javafx.scene.control.cell,0,0,1,0,0,0,1,1
+javafx.scene.image,0,0,2,0,0,0,1,1
+javafx.scene.layout,0,0,1,0,0,0,1,1
+javafx.stage,0,0,3,0,0,0,1,1
+javafx.util,0,0,1,0,0,0,1,1
