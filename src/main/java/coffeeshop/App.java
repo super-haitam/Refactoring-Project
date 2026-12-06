@@ -4,7 +4,6 @@ import coffeeshop.controller.AppController;
 import javafx.application.Application;
 import javafx.stage.Stage;
 
-/** JavaFX entry point. Hands the window to {@link AppController}. */
 public class App extends Application {
 
     @Override

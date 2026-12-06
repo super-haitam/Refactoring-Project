@@ -17,7 +17,6 @@ import coffeeshop.domain.Product;
 import coffeeshop.domain.ProductType;
 import coffeeshop.domain.Sale;
 
-/** The order's life cycle, without a database or a window. */
 class OrderTest {
 
     private final Product latte = new Product("P1", "Latte", 25, ProductType.COFFEE);

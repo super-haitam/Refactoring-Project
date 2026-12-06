@@ -9,10 +9,6 @@ import javafx.animation.Timeline;
 import javafx.scene.control.Label;
 import javafx.util.Duration;
 
-/**
- * Shows today's date and a ticking time in two labels. Replaces the original thread that
- * looped forever, even after the pane was closed: this one stops when its labels leave the screen.
- */
 final class Clock {
 
     private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("dd MMM,yyyy");

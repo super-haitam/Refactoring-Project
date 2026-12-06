@@ -7,10 +7,6 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleButton;
 
-/**
- * View for forget-password.fxml: sets a new password when username and PIN match.
- * Opened in its own window.
- */
 public class ForgetPasswordView {
 
     private final AppController app;

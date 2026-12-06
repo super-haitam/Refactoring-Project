@@ -79,7 +79,7 @@ MySQL is not running, the application shows *"Cannot reach the database"*.
 ### 4. Build and run
 
 ```bash
-mvn verify          # compile and run the 135 tests (no database needed)
+mvn verify          # compile and run the 97 tests (no database needed)
 mvn javafx:run      # start the application
 ```
 

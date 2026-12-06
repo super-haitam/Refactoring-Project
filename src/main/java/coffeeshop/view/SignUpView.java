@@ -6,9 +6,6 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleButton;
 
-/**
- * View for sign-up.fxml. Only employee accounts can be created here, as in the original.
- */
 public class SignUpView {
 
     private final AppController app;

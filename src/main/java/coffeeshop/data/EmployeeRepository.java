@@ -10,10 +10,6 @@ import coffeeshop.domain.BloodGroup;
 import coffeeshop.domain.Employee;
 import coffeeshop.domain.EmployeeCategory;
 
-/**
- * Staff records (table {@code allemployeeinfo}). Category, blood group and joining date are
- * stored as text, as in the original app (the date as {@code 2026-12-01}).
- */
 public class EmployeeRepository extends JdbcRepository<Employee> {
 
     public EmployeeRepository(ConnectionProvider db) {
@@ -37,12 +33,10 @@ public class EmployeeRepository extends JdbcRepository<Employee> {
         return update("DELETE FROM allemployeeinfo WHERE ID = ?", id) > 0;
     }
 
-    /** Number of employees (dashboard). */
     public int count() {
         return queryInt("SELECT COUNT(*) FROM allemployeeinfo");
     }
 
-    /** Uses the Builder, so each column is named and typed. */
     @Override
     protected Employee mapRow(ResultSet rs) throws SQLException {
         return Employee.builder()

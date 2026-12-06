@@ -7,11 +7,6 @@ import javafx.scene.chart.PieChart;
 import javafx.scene.chart.XYChart;
 import javafx.scene.control.Label;
 
-/**
- * View for dashboard.fxml (admin only): order count, revenue, number of employees,
- * date and time. The numbers come from AppController; the two charts keep the original's
- * sample data, since the database has no per-product sales to draw them from.
- */
 public class DashboardView {
 
     private final AppController app;

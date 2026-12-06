@@ -2,13 +2,6 @@ package coffeeshop.domain;
 
 import java.util.Objects;
 
-/**
- * The details of a login account (tables {@code adminlogininfo} / {@code employeelogininfo}):
- * name, email, phone, username and recovery PIN.
- *
- * <p>The password is not part of the profile. It is only ever passed on its own, to sign up,
- * sign in or change it, so a profile can be shown on the settings screen without carrying it.
- */
 public final class AccountProfile {
     private final String name;
     private final String email;

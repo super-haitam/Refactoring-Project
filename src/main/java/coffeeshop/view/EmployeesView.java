@@ -17,10 +17,6 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 
-/**
- * View for employees.fxml (admin only): the employee table, the form to add one,
- * and delete of the selected rows.
- */
 public class EmployeesView {
 
     private final AppController app;
