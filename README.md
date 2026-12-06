@@ -2,7 +2,7 @@
 
 ## Project overview
 
-This project is a refactoring of [Coffee-Shop-Management-System](https://github.com/xeolxz/Coffee-Shop-Management-System),
+This project is a refactoring of [Coffee-Shop-Management-System](https://github.com/nayemuddinn/Coffee-Shop-Management-System),
 a JavaFX + MySQL desktop application for running a coffee shop: staff accounts, food menu, orders,
 sales records and employee records.
 

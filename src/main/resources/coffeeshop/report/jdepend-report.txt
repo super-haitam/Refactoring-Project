@@ -1,0 +1,233 @@
+
+--------------------------------------------------
+- Package: CoffeeShopManagementSystem
+--------------------------------------------------
+
+Stats:
+    Total Classes: 19
+    Concrete Classes: 19
+    Abstract Classes: 0
+
+    Ca: 0
+    Ce: 25
+
+    A: 0
+    I: 1
+    D: 0
+
+Abstract Classes:
+
+Concrete Classes:
+    CoffeeShopManagementSystem.AllEmployeeInfo
+    CoffeeShopManagementSystem.AllFoodMenuInfo
+    CoffeeShopManagementSystem.CustomerDashboardController
+    CoffeeShopManagementSystem.DashBoardController
+    CoffeeShopManagementSystem.DashboardButtonController
+    CoffeeShopManagementSystem.EmployeeButtonController
+    CoffeeShopManagementSystem.FoodMenuButtonController
+    CoffeeShopManagementSystem.ForgetPasswordController
+    CoffeeShopManagementSystem.LoginController
+    CoffeeShopManagementSystem.MainFX
+    CoffeeShopManagementSystem.MessageButtonController
+    CoffeeShopManagementSystem.OrderButtonController
+    CoffeeShopManagementSystem.SalesButtonController
+    CoffeeShopManagementSystem.SettingsButtonController
+    CoffeeShopManagementSystem.SignInController
+    CoffeeShopManagementSystem.SignUPController
+    CoffeeShopManagementSystem.menuTable
+    CoffeeShopManagementSystem.orderTable
+    CoffeeShopManagementSystem.salesInfo
+
+Depends Upon:
+    com.jfoenix.controls
+    java.io
+    java.lang
+    java.lang.invoke
+    java.net
+    java.sql
+    java.text
+    java.time
+    java.util
+    java.util.logging
+    javafx.animation
+    javafx.application
+    javafx.collections
+    javafx.embed.swing
+    javafx.event
+    javafx.fxml
+    javafx.scene
+    javafx.scene.chart
+    javafx.scene.control
+    javafx.scene.control.cell
+    javafx.scene.image
+    javafx.scene.layout
+    javafx.stage
+    javafx.util
+    javax.imageio
+
+Used By:
+    Not used by any packages.
+
+--------------------------------------------------
+- Package: com.jfoenix.controls
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
+- Package: java.io
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
+- Package: java.lang
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
+- Package: java.lang.invoke
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
+- Package: java.net
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
+- Package: java.sql
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
+- Package: java.text
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
+- Package: java.time
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
+- Package: java.util
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
+- Package: java.util.logging
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
+- Package: javafx.animation
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
+- Package: javafx.application
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
+- Package: javafx.collections
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
+- Package: javafx.embed.swing
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
+- Package: javafx.event
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
+- Package: javafx.fxml
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
+- Package: javafx.scene
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
+- Package: javafx.scene.chart
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
+- Package: javafx.scene.control
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
+- Package: javafx.scene.control.cell
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
+- Package: javafx.scene.image
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
+- Package: javafx.scene.layout
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
+- Package: javafx.stage
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
+- Package: javafx.util
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
+- Package: javax.imageio
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+
+--------------------------------------------------
+- Package Dependency Cycles:
+--------------------------------------------------
+
+
+--------------------------------------------------
+- Summary:
+--------------------------------------------------
+
+Name, Class Count, Abstract Class Count, Ca, Ce, A, I, D, V:
+
+CoffeeShopManagementSystem,19,0,0,25,0,1,0,1
+com.jfoenix.controls,0,0,1,0,0,0,1,1
+java.io,0,0,1,0,0,0,1,1
+java.lang,0,0,1,0,0,0,1,1
+java.lang.invoke,0,0,1,0,0,0,1,1
+java.net,0,0,1,0,0,0,1,1
+java.sql,0,0,1,0,0,0,1,1
+java.text,0,0,1,0,0,0,1,1
+java.time,0,0,1,0,0,0,1,1
+java.util,0,0,1,0,0,0,1,1
+java.util.logging,0,0,1,0,0,0,1,1
+javafx.animation,0,0,1,0,0,0,1,1
+javafx.application,0,0,1,0,0,0,1,1
+javafx.collections,0,0,1,0,0,0,1,1
+javafx.embed.swing,0,0,1,0,0,0,1,1
+javafx.event,0,0,1,0,0,0,1,1
+javafx.fxml,0,0,1,0,0,0,1,1
+javafx.scene,0,0,1,0,0,0,1,1
+javafx.scene.chart,0,0,1,0,0,0,1,1
+javafx.scene.control,0,0,1,0,0,0,1,1
+javafx.scene.control.cell,0,0,1,0,0,0,1,1
+javafx.scene.image,0,0,1,0,0,0,1,1
+javafx.scene.layout,0,0,1,0,0,0,1,1
+javafx.stage,0,0,1,0,0,0,1,1
+javafx.util,0,0,1,0,0,0,1,1
+javax.imageio,0,0,1,0,0,0,1,1
